@@ -4,162 +4,191 @@
 
 **You own your server. You own your cloud storage & media.**
 
-Host your own private cloud drive directly on your Windows or Linux PC — upload, organize, and share anything from anywhere, with zero monthly fees or third-party cloud storage.
+Turn your Windows or Linux PC into your own private cloud drive — store your files on your own hard drive and share them with your phone or friends using a private web link, with zero monthly fees.
 
 ![Platforms](https://img.shields.io/badge/Platforms-Windows%2010%2F11%20%7C%20Linux-2563eb?style=for-the-badge)
 ![Hosting](https://img.shields.io/badge/Self--Hosted-Your%20PC%2C%20Your%20Drive-0ea5e9?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)
-![Security](https://img.shields.io/badge/Security-scrypt%20%2B%20CSRF%20%2B%20bwrap-16a34a?style=for-the-badge)
-![Build](https://img.shields.io/badge/Builds-Verified%20CI%20%26%20SHA256-0f172a?style=for-the-badge)
+![Fees](https://img.shields.io/badge/Storage%20Fees-%240%20Forever-16a34a?style=for-the-badge)
+![Build](https://img.shields.io/badge/Builds-Verified%20SHA256-0f172a?style=for-the-badge)
 
 </div>
 
 ---
 
-## Own Your Server — Share Anything From Anywhere
-
-Most "cloud" apps keep your files on someone else's computer and charge monthly rent for storage. **pocket-cloud turns your own PC into the server**, so you keep 100% ownership of your storage, photos, videos, music, and documents right on your own hard drive (`storage/`).
-
-### 3 Ways to Connect & Share
-
-- **Internet Mode (Share Anywhere via Cloudflare Tunnel):** Open and share your cloud from anywhere in the world over HTTPS (`https://...`) with **no router port-forwarding** — using either a **Free Automatic Link** or **your own Custom Domain**.
-- **Home Wi-Fi Mode (Encrypted HTTPS — Works Offline!):** Connect phones, tablets, and laptops directly over your local Wi-Fi at full home network speed with **zero internet needed**. Generates its own local HTTPS certificate automatically in Python. Great for transferring big folders, backing up phone photos at home, or watching media on local Wi-Fi.
-- **This PC Only Mode:** Keep the server strictly on `127.0.0.1` (`http://127.0.0.1:8765`) for private local access on the host machine.
-
-### Complete Host Control & Cloud Drive Features
-
-- **100% Private or Shared Multi-User Access:** Use it completely alone with 1 account, create separate accounts for family/friends, or allow visitors on `/login` to submit **"Request Access"** for your 1-click approval.
-- **QR Code Phone Pairing & Live Device Control:** Scan the on-screen QR code from your phone to open immediately, monitor connected phones/browsers in real time, and kick devices or block IPs in one click.
-- **Reliable Large File Sharing:** Drag-and-drop uploads with automatic 20 MB chunking for large files (>50 MB), folder creation, moving files, **All-folders search**, and downloading whole folders as `.zip` archives.
-- **Built-in Media & Video Playback:** Ready whenever you want to view photos, listen to audio, preview PDFs/text, or stream videos with seek/speed controls, `ffmpeg` quality options, Continue Watching, and comments.
+> ### Which one should I pick?
+> **Not sure what to do? Pick the one that matches your computer:**
+> - **On Windows?** Use **Easy Mouse Download (Way 1)** below — download one ZIP file, unzip it, and double-click `PocketVault.exe`. No Python or coding needed.
+> - **On Linux?** Copy and paste the **1-Command Linux Installer** below — it sets up **both** the Desktop Window and Terminal modes automatically.
 
 ---
 
-## Choose Your Edition
+## What Do You Need Before Starting?
 
-Both editions include the same self-hosted server, cloud drive web interface, QR pairing, multi-user management, and security protections:
-
-| Edition | Folder | Best For | How to Start |
-| :--- | :--- | :--- | :--- |
-| **Windows Edition** | [`pocket-cloud-windows/`](pocket-cloud-windows/) | Windows 10 / 11 PCs (All-in-One Desktop App) | Double-click `Install.bat`, then open **PocketVault** on Desktop |
-| **Linux Edition** | [`pocket-cloud-linux/`](pocket-cloud-linux/) | Fedora / Ubuntu / Debian PCs (Terminal **+** Desktop UI, `bwrap` sandboxed) | Run `./install.sh`, then `./start-ui.sh` (UI) or `./start.sh` (CLI) |
-
-> **Service Availability Notice:** When starting in **Internet Link (Cloudflare)** mode, initial tunnel registration and global DNS propagation may occasionally take **5–10 minutes** before the public website becomes reachable. **Local Wi-Fi** and **This PC Only** modes are available immediately.
+- **A Computer:** Any **Windows 10 / 11** PC or **Linux** PC (Ubuntu, Linux Mint, Debian, Fedora, etc.)
+- **Free Disk Space:** About **150 MB** for the app itself, plus whatever space you want for your own photos, videos, and files
+- **Other Devices:** Any phone, tablet, or laptop with a normal web browser (Chrome, Safari, Firefox, Edge — **nothing to install on your phone**)
+- **Internet Connection?** **Not required** for Home Wi-Fi sharing! *(Only needed if you later turn on the optional "Share Over the Internet" mode at the bottom of this page.)*
 
 ---
 
-## Beginner's Step-by-Step Installation Guide
+## Why pocket-cloud?
 
-> **New to GitHub?** You do **not** need a GitHub account or coding experience to install **pocket-cloud**. Pick **Windows** or **Linux** below and follow the steps in order.
+- **You Own Your Server & Files:** Every photo, video, song, backup, and document stays right on your own hard drive (`storage/`) — never uploaded to someone else's cloud.
+- **Home Wi-Fi Sharing (Works Even Offline):** Connect your phone or tablet to your PC over your home Wi-Fi at full local speed — great for backing up phone photos or watching movies at home with no internet needed.
+- **Share Any Folder Anywhere:** When you want to reach your files away from home (or share a link with family/friends), switch on the optional web link mode with one click.
+- **Simple Phone Pairing:** Scan the **QR code** right on your PC screen with your phone camera to open your private drive immediately.
+- **Full Control Over Who Gets In:** Keep it strictly private with 1 account, add separate logins for family/friends, or let guests ask for access on the login page for your 1-click approval. You can also see active devices and disconnect them anytime.
+- **Built-In Drive & Media Player:** Upload large files reliably, search across all folders, download entire folders as `.zip`, view photos/PDFs, and stream videos and music directly in the browser.
 
 ---
 
-### Windows Installation (Step-by-Step)
+## See What You Get
 
-#### Way 1: Fastest Install (Copy & Paste 1 Command — No Python Needed)
-1. Hold **`Windows Key + R`** on your keyboard, type **`cmd`**, and press **Enter** *(this opens the black Command Prompt window)*.
-2. Copy this entire line, **right-click** inside the black window to paste it, and press **Enter**:
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Desktop Control Panel &amp; QR Code (Windows &amp; Linux)</strong><br>
+      <img src="docs/screenshots/control-panel-qr.png" alt="Desktop Control Panel and Live QR Code" width="100%"><br>
+      <sub>Start sharing with one click and scan the QR code with your phone camera.</sub>
+    </td>
+    <td align="center" width="50%">
+      <strong>Your Cloud Drive &amp; File Browser</strong><br>
+      <img src="docs/screenshots/web-drive.png" alt="Cloud Drive File Browser in Web Browser" width="100%"><br>
+      <sub>Browse folders, upload from your phone, download ZIPs, and stream your own media.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Private Login Page</strong><br>
+      <img src="docs/screenshots/web-login.png" alt="Private Login Screen" width="100%"><br>
+      <sub>Password-protected access with optional 1-click guest access requests.</sub>
+    </td>
+    <td align="center" width="50%">
+      <strong>Linux Terminal Edition (Optional CLI)</strong><br>
+      <img src="docs/screenshots/linux-terminal.png" alt="Linux Terminal Edition with QR Code" width="100%"><br>
+      <sub>Same server, same QR code, and full controls right inside Terminal.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Step-by-Step Installation Guide
+
+> **New to GitHub?** You do **not** need a GitHub account or coding experience. Pick **Windows** or **Linux** below and follow the steps in order.
+
+### Windows Installation
+
+#### Way 1: Easy Mouse Download (Recommended — No Commands, No Python)
+1. Click **[Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)** *(also shown on the right side of this GitHub page — do **not** click the green `Code` button unless you want raw source files)*.
+2. Click **`pocket-cloud-windows-v3.2.0.zip`** (or the newest `.zip` file) to download it.
+3. Open your **Downloads** folder, **right-click** the `.zip` file → click **Extract All...** → click **Extract**.
+4. Open the extracted folder and double-click **`PocketVault.exe`**.
+
+> **Good to know before opening:** The very first time you open `PocketVault.exe`, Windows may show a message saying *"Windows protected your PC"*. **This is completely normal for new free apps** that haven't bought an expensive corporate certificate from Microsoft yet. Simply click **More info**, then **Run anyway**. *(Every script and file in this project is also available in plain text right here in this repository so anyone can inspect how it works.)*
+
+#### Way 2: 1-Command Installer (Command Prompt)
+1. Hold **`Windows Key + R`**, type **`cmd`**, and press **Enter**.
+2. Paste this line into the window and press **Enter**:
    ```bat
    curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-windows.bat -o "%TEMP%\install-pocket-cloud.bat" && "%TEMP%\install-pocket-cloud.bat"
    ```
-3. Wait a moment — it automatically downloads the latest Windows app into `C:\Users\<YourName>\pocket-cloud`, creates a **`pocket-cloud`** shortcut on your Desktop, and opens it for you!
+   It downloads the latest Windows app into `C:\Users\<YourName>\pocket-cloud`, creates a **`pocket-cloud`** shortcut on your Desktop, and opens it automatically.
 
-#### Way 2: Point & Click Download from GitHub (No Commands, No Python Needed)
-1. Look on the **right side** of this GitHub page and click **[Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)** *(do **not** click the green `Code` button unless you want raw source files)*.
-2. Click **`pocket-cloud-windows-v3.2.0.zip`** (or the newest `pocket-cloud-windows-*.zip`) to download it.
-3. Open your **Downloads** folder, **right-click** the downloaded `.zip` file → click **Extract All...** → click **Extract**.
-4. Open the extracted folder and double-click **`PocketVault.exe`**.
+#### Way 3: Run from Source Files (`Install.bat` — For Inspecting Everything First)
+1. Install **Python 3.10+** from [python.org](https://www.python.org/downloads/) *(check **"Add python.exe to PATH"** on the first screen)*.
+2. Click **`Code` → Download ZIP** above, extract it, open `pocket-cloud-windows/`, and double-click **`Install.bat`**.
 
-#### Way 3: Run from Source Code (`Install.bat` — If You Prefer Inspecting All Scripts)
-1. Install **Python 3.10+** from [python.org](https://www.python.org/downloads/) — on the first installer screen, **check the box `"Add python.exe to PATH"`**.
-2. Click the green **`Code`** button above → **Download ZIP**, extract it, open `pocket-cloud-windows/`, and double-click **`Install.bat`**.
-
-#### Normal Windows Popups (Do Not Worry!)
-- **Blue box *"Windows protected your PC"*:** Windows shows this for new independent apps that don't have a paid corporate certificate. Click **`More info`** → click **`Run anyway`**.
-- **Windows Firewall popup:** When starting **Local Wi-Fi** mode, check **`Private networks`** and click **`Allow access`** so your phone on the same Wi-Fi can connect to your PC.
-
-Full Windows guide: [`pocket-cloud-windows/README.md`](pocket-cloud-windows/README.md)
+Full Windows details: [`pocket-cloud-windows/README.md`](pocket-cloud-windows/README.md)
 
 ---
 
-### Linux Installation (Step-by-Step)
+### Linux Installation
 
-Works on **Ubuntu, Linux Mint, Debian, Pop!_OS, Fedora**, and most Linux distros.
+Works on **Ubuntu, Linux Mint, Debian, Pop!_OS, Fedora**, and most Linux systems.
 
-#### Step 1: Open Terminal
-Press **`Ctrl + Alt + T`** on your keyboard (or open **Terminal** from your application menu).
-
-#### Step 2: Install One-Time Required System Packages
-Copy & paste the command for your Linux system and press **Enter** *(enter your Linux login password when asked — nothing shows while typing, just press Enter)*:
-- **Ubuntu / Debian / Linux Mint / Pop!_OS:**
-  ```bash
-  sudo apt update && sudo apt install -y curl python3 python3-venv python3-tk bubblewrap
-  ```
-- **Fedora:**
-  ```bash
-  sudo dnf install -y curl python3 python3-tkinter bubblewrap
-  ```
-
-#### Step 3: Download & Install (Pick Option A or Option B)
-- **Option A — Fastest One-Line `curl` Install (Recommended):**
-  Paste this command into Terminal and press **Enter**:
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-linux.sh | bash
-  ```
-  It downloads the latest Linux release into `~/pocket-cloud` and asks two simple **`y/N`** questions:
-  1. **`Download official cloudflared? [y/N]`** → Type **`y`** and press **Enter** if you want to reach your files from anywhere over the internet *(or just press Enter if you only want Home Wi-Fi)*.
-  2. **`Create a Desktop shortcut? [y/N]`** → Type **`y`** and press **Enter** to add a **PocketVault** icon to your Desktop.
-
-- **Option B — Download Manually from GitHub Releases:**
-  1. Click **[Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)** on the right side of GitHub and download **`pocket-cloud-linux-v3.2.0.tar.gz`**.
-  2. Run these commands in Terminal:
+1. **Open Terminal:** Press **`Ctrl + Alt + T`** (or open **Terminal** from your app menu).
+2. **Install the required system tools once** *(enter your Linux password when asked — nothing shows while typing, just press Enter)*:
+   - **Ubuntu / Debian / Linux Mint / Pop!_OS:**
      ```bash
-     mkdir -p ~/pocket-cloud
-     tar -xzf ~/Downloads/pocket-cloud-linux-*.tar.gz -C ~/pocket-cloud --strip-components=1
-     cd ~/pocket-cloud
-     ./install.sh
+     sudo apt update && sudo apt install -y curl python3 python3-venv python3-tk bubblewrap
      ```
+   - **Fedora:**
+     ```bash
+     sudo dnf install -y curl python3 python3-tkinter bubblewrap
+     ```
+3. **Run the 1-Command Installer:**
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-linux.sh | bash
+   ```
+   - It installs into `~/pocket-cloud` and asks two simple `y/N` questions:
+     - **`Download official cloudflared? [y/N]`** → Press **Enter** if you only need Home Wi-Fi *(or type **`y`** + Enter if you also want optional Internet sharing later)*.
+     - **`Create a Desktop shortcut? [y/N]`** → Type **`y`** + Enter for a Desktop icon.
+   - *(Prefer downloading manually without `curl`? Grab **`pocket-cloud-linux-v3.2.0.tar.gz`** from [Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest), extract to `~/pocket-cloud`, and run `./install.sh`.)*
+4. **How to start it anytime on Linux:**
+   - **Desktop Window (Just like Windows):** `cd ~/pocket-cloud && ./start-ui.sh` *(or double-click the Desktop icon)*
+   - **Terminal Mode:** `cd ~/pocket-cloud && ./start.sh --wifi` *(Home Wi-Fi)* or `./start.sh` *(Internet mode)* • `./stop.sh` to stop.
 
-#### Step 4: How to Start pocket-cloud Anytime on Linux
-- **With a Window (Buttons + QR Code on Screen, just like Windows):**
-  ```bash
-  cd ~/pocket-cloud && ./start-ui.sh
-  ```
-  *(Or double-click the **PocketVault** icon on your Desktop.)*
-- **In Terminal Only (No Window):**
-  - Internet link from anywhere: `cd ~/pocket-cloud && ./start.sh`
-  - Offline Home Wi-Fi mode: `cd ~/pocket-cloud && ./start.sh --wifi`
-  - Manage users/requests: `./users.sh` | Live devices: `./devices.sh` | Stop server: `./stop.sh`
-
-Full Linux guide: [`pocket-cloud-linux/README.md`](pocket-cloud-linux/README.md)
-
----
-
-### First-Time 4-Step Setup (Same on Windows & Linux)
-
-When you open the app for the very first time, a friendly **4-Step Setup Wizard** appears:
-1. **Step 1 — Tool Check:** Click **"Install Official Cloudflare Tool (Optional)"** if you want Internet sharing *(or skip it to use offline Home Wi-Fi)*. Click **Next**.
-2. **Step 2 — Create Your Login Account:** Pick a username (e.g. `admin`) and a strong password (10+ characters) so strangers cannot access your files. Click **Next**.
-3. **Step 3 — Pick Your Storage Folder:** Keep the default `storage/` folder or click **Browse...** to choose any folder/drive on your PC. Leave **"Free Random Link"** selected unless you own a domain name. Click **Next**.
-4. **Step 4 — Finish & Connect Your Phone:** Click **Finish Setup**. Inside the Control Panel, click **Start Internet Link (Cloudflare)** *(to access anywhere)* or **Start Local Wi-Fi (HTTPS)** *(to share offline on home Wi-Fi)* — then scan the **QR Code** with your phone camera and log in!
+Full Linux details: [`pocket-cloud-linux/README.md`](pocket-cloud-linux/README.md)
 
 ---
 
-## Transparency & Security Architecture
+## First-Time 4-Step Setup (Windows & Linux)
 
-**pocket-cloud** is designed so you can see and verify everything running on your own PC:
+When you open the app the first time, a simple **4-step Setup Wizard** walks you through:
 
-- **Plain-Text Source & Installers:** `Install.bat`, `install.sh`, `app/`, and `host/` are completely readable.
-- **Self-Contained Folder:** User config, logs, storage, and `.venv` live inside the project folder — no Windows Registry startup edits or hidden background services.
-- **Explicit Tool Downloads:** `cloudflared` comes only from [Cloudflare's official GitHub Releases](https://github.com/cloudflare/cloudflared/releases) after asking your permission.
-- **Verifiable Release Checksums:** Every tagged GitHub Release is built cleanly by GitHub Actions and includes `SHA256SUMS.txt`.
-- **Application Security:**
-  - `scrypt` salted password hashing (`N=16384, r=8, p=1`) — plaintext passwords are never stored.
-  - Signed `HttpOnly`, `SameSite=Lax` cookies (`Secure` over HTTPS) + `X-CSRF-Token` checks.
+<p align="center">
+  <img src="docs/screenshots/setup-wizard.png" alt="4-Step Guided Setup Wizard" width="560">
+</p>
+
+1. **Step 1 — Tool Check:** Click **Next** *(only install the optional internet tool if you want to reach your files outside your home Wi-Fi)*.
+2. **Step 2 — Create Your Login Account:** Pick a username (e.g. `admin`) and a strong password (10+ characters) so only you and people you approve can open your drive.
+3. **Step 3 — Choose Your Folder:** Keep the default `storage/` folder or click **Browse...** to select any folder or hard drive you want to share. Leave **Free Random Link** selected and click **Next**.
+4. **Step 4 — Finish & Connect Your Phone:**
+   - Click **Start Local Wi-Fi (HTTPS)** inside the Control Panel.
+   - Open your phone's camera, scan the **QR Code** on the right side of the window, log in, and start uploading or viewing your files!
+
+---
+
+## Something Went Wrong? (Common Fixes)
+
+- **My phone won't load the Home Wi-Fi link:**
+  1. Make sure your phone and PC are on the **exact same Wi-Fi network** (not mobile data or a "Guest" Wi-Fi).
+  2. If Windows popped up a **Windows Defender Firewall** question when you started Wi-Fi mode, check **Private networks** and click **Allow access**.
+- **My phone browser says *"Your connection is not private"* in Home Wi-Fi mode:**
+  - That is completely normal on local Home Wi-Fi because your PC generated its own private local certificate with no internet needed. Tap **Advanced** → **Proceed / Continue** once on your phone. *(Internet mode uses a standard trusted web address with no warning.)*
+- **The optional Internet link shows an error right after starting:**
+  - When turning on Internet sharing for the first time, registering the web link can take **5–10 minutes**. Wait a few minutes and refresh, or use **Home Wi-Fi** mode immediately.
+- **I forgot my password or want to redo setup:**
+  - Stop the server, delete `config/auth.json` and `config/settings.json` inside your `pocket-cloud` folder *(your saved files in `storage/` will **not** be deleted!)*, and reopen the app to run the Setup Wizard again.
+
+---
+
+## Share Over the Internet Anywhere (Cloudflare — Optional, Advanced)
+
+> Most beginners only need **Home Wi-Fi** mode above. If you also want to reach your PC's files from mobile data or another city, you can enable Internet sharing anytime:
+
+1. In Setup Step 1 (or **Domain & Settings**), install the official **Cloudflare Tool (`cloudflared`)** — it downloads straight from Cloudflare's official GitHub Releases after asking your permission.
+2. On the **Dashboard & QR** tab, click **Start Internet Link (Cloudflare)** to generate an encrypted `https://...trycloudflare.com` link with **zero router port-forwarding**.
+   - *Note: Initial link registration and DNS propagation may take **5–10 minutes** before the public web link becomes reachable.*
+3. **Want to use your own domain name?** In **Domain & Settings** (or Wizard Step 3), select **Use My Own Domain**, enter your URL (e.g. `https://files.yourdomain.com`) + your **Cloudflare Tunnel Token**, and click **Custom Domain Guide** for step-by-step instructions (works with any domain registrar).
+
+---
+
+## Under the Hood (Technical Details & Security)
+
+For technical users and reviewers checking how **pocket-cloud** works:
+
+- **Plain-Text & Inspectable:** `Install.bat`, `install.sh`, `install-linux.sh`, `install-windows.bat`, `app/`, and `host/` are all readable plain text. Nothing modifies Windows Registry startup keys or installs hidden background services.
+- **Verifiable Releases:** Every tagged GitHub Release is built cleanly via GitHub Actions and includes `SHA256SUMS.txt`.
+- **Hardened FastAPI Backend:**
+  - `scrypt` salted password hashing (`N=16384, r=8, p=1`) — plaintext passwords are never stored (including pending guest access requests).
+  - Signed `HttpOnly`, `SameSite=Lax` session cookies (`Secure` over HTTPS) + `X-CSRF-Token` verification on state-changing routes.
   - Per-IP login rate limiting, lockout, and global circuit breaker.
-  - Strict `PathSandbox` preventing `..` path traversal and symlink escapes.
-  - Strict Content Security Policy and safe preview allowlist (HTML/SVG/JS/XML never render inline).
-  - Linux server processes run inside **Bubblewrap (`bwrap`)** with `--unshare-all --cap-drop ALL --clearenv` and read-only `app/` and `config/` mounts.
+  - Strict `PathSandbox` blocking `..` traversal and symlink escapes inside `storage/`.
+  - Strict Content Security Policy (`default-src 'self'`, no `'unsafe-inline'`) and safe preview allowlist excluding HTML/SVG/JS/XML.
+  - **Linux OS Sandbox:** Both Linux editions run the web server inside **Bubblewrap (`bwrap`)** (`--unshare-all --cap-drop ALL --clearenv`) with `app/` and `config/` mounted read-only.
+  - Rename and web-based file delete are omitted by design for data safety.
 
 See [SECURITY.md](SECURITY.md) for reporting guidelines.
 
@@ -170,6 +199,7 @@ See [SECURITY.md](SECURITY.md) for reporting guidelines.
 ```text
 pocket-cloud/
 ├── .github/workflows/        # Automated Windows & Linux CI tests + Release ZIP/TAR/SHA256 builder
+├── docs/screenshots/         # Preview screenshots shown above
 ├── pocket-cloud-windows/     # Windows Host Control Panel, Setup Wizard, .bat installers, FastAPI server
 ├── pocket-cloud-linux/       # Linux Terminal CLI + Desktop UI, Bubblewrap sandbox, FastAPI server
 ├── install-linux.sh          # One-line curl installer / updater for Linux

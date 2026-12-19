@@ -47,12 +47,14 @@
    ```
 3. It downloads the latest release into `C:\Users\<YourName>\pocket-cloud`, puts a **`pocket-cloud`** shortcut on your Desktop, and launches the 4-step Setup Wizard!
 
-### Option B: Click & Download `.exe` Release (No Commands, No Python Needed)
+### Option B: Click & Download `.exe` Release (Recommended — No Commands, No Python)
 1. Go to **[GitHub Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)** and click **`pocket-cloud-windows-v3.2.0.zip`** (or the newest `.zip`).
 2. Right-click the downloaded `.zip` in **Downloads** → click **Extract All...** → click **Extract**.
 3. Open the extracted folder and double-click **`PocketVault.exe`**.
-   - *If Windows shows a blue **"Windows protected your PC"** popup, click **More info → Run anyway**.*
-   - *If Windows Firewall asks in Wi-Fi mode, check **Private networks** and click **Allow access**.*
+
+#### Normal Windows Popups (Do Not Worry!)
+- **Blue box *"Windows protected your PC"*:** This is completely normal for new free apps that haven't purchased an expensive corporate signing certificate from Microsoft yet. Simply click **More info**, then **Run anyway** *(and every script in this repository is plain text if you want to read it yourself)*.
+- **Windows Firewall popup:** When starting **Local Wi-Fi** mode, check **Private networks** and click **Allow access** so your phone on the same Wi-Fi can connect to your PC.
 
 ### Option C: Easy Source Install (Using `Install.bat`)
 1. Install **Python 3.10+** from the official site: [https://www.python.org/downloads/](https://www.python.org/downloads/)
@@ -207,7 +209,7 @@ git push -u origin main
 - **Support & Security Contact:** `shoothk01@gmail.com`
 - **Ownership & Self-Hosting Terms:** See [DISCLAIMER.md](DISCLAIMER.md). No open-source license is granted at this time. Provided **"AS IS"**; since you host this server on your own PC, you are solely responsible for your passwords, access approvals, shared content, network configuration, and lawful use, with no liability assumed by the maintainer.
 
-- **Windows SmartScreen ("Windows protected your PC"):** Unsigned indie `.exe` / `.bat` files downloaded from the internet trigger SmartScreen at first. Click **More info → Run anyway**, or install from source via `Install.bat` so every script is readable in Notepad.
+- **"Windows protected your PC" popup:** This is normal for new free apps without an expensive paid corporate certificate. Click **More info → Run anyway** (or inspect and run `Install.bat` in Notepad if you prefer).
 - **Windows Firewall popup in Wi-Fi mode:** Allow access on **Private networks** when Windows asks on your first Wi-Fi start so your phone on the same Wi-Fi can connect.
 - **Phone shows certificate warning in Wi-Fi mode:** Because local Wi-Fi uses a self-signed certificate generated on your PC, tap **Advanced → Proceed** once in your phone browser. (Internet / Cloudflare mode has a trusted HTTPS certificate with no warning.)
 - **Want to reset everything?** Stop the server, delete `config\auth.json` and `config\settings.json`, and reopen PocketVault to run the Setup Wizard again.
