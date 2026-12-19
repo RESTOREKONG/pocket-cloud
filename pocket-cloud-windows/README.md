@@ -1,7 +1,8 @@
-# PocketVault Windows — Personal Cloud & Media Streaming Server
+# PocketVault Windows (pocket-cloud) — Self-Hosted Cloud Storage & Media Server
 
-**PocketVault** turns your Windows PC into your own private cloud drive and media streaming hub.
-You can upload photos, videos, music, and documents from your phone or another computer, stream videos with resume/speed/quality controls, leave comments on videos, create multiple user accounts (or keep it completely private for yourself), and manage everything from one simple Windows Control Panel — **no terminal commands required**.
+**Own your own server. Own your own cloud storage and media.**
+
+**PocketVault (pocket-cloud Windows)** turns your Windows PC into your own private cloud drive — all your files stay on your own hard drive (`storage/`) with zero monthly fees or third-party cloud storage. Share anything from anywhere over an encrypted **Internet Link**, transfer & stream offline over **Local Wi-Fi (HTTPS)**, manage multiple users, control connected devices, and play media right in the browser — **no terminal commands required**.
 
 ---
 
@@ -22,17 +23,17 @@ You can upload photos, videos, music, and documents from your phone or another c
 
 ## Key Features
 
-- **All-in-One Windows Control Panel:** Start/stop the server, view live QR codes right inside the window, copy links, open your storage folder, manage users, approve access requests, kick/block devices, configure custom domains, and read logs — all with buttons.
-- **3 Connection Modes:**
-  1. **Internet Link (Cloudflare Tunnel):** Open securely from anywhere in the world (`https://...`) with zero router port-forwarding. Supports both **free quick links** and **your own custom domain**.
-  2. **Local Wi-Fi Mode (HTTPS):** Instant encrypted connection over your home Wi-Fi without needing internet. Automatically generates a Wi-Fi certificate in Python (no `openssl` install needed).
+- **Your PC Is Your Server:** Everything runs directly on your Windows PC and saves to your chosen folder (`storage/`). You keep 100% control of your media, backups, and documents with zero third-party storage limits.
+- **3 Ways to Connect & Share Anything:**
+  1. **Internet Link (Cloudflare Tunnel):** Open and share from anywhere in the world (`https://...`) with zero router port-forwarding — using a **free automatic link** or **your own custom domain**.
+  2. **Local Wi-Fi Mode (Encrypted HTTPS — Works Offline!):** Instant encrypted access over your home Wi-Fi with zero internet needed. Automatically generates an HTTPS certificate in Python (no `openssl` install needed) for fast local transfers and streaming.
   3. **This PC Only:** Runs strictly on `http://127.0.0.1:8765`.
+- **All-in-One Windows Control Panel:** Start/stop the server, view live QR codes right inside the window, copy links, open your storage folder, manage users, approve access requests, kick/block devices, configure custom domains, and read logs — all with buttons.
 - **Multi-User + Guest Request System:** Stay solo with 1 account, create as many accounts as you want from the Host UI, or let friends/family click **"Request Access"** on the login page and approve/deny them with one click.
-- **Modern Cloud & Streaming Web UI:**
-  - Sleek dark Cloud Drive + Media Hub layout with sidebar navigation, **Continue Watching** strip, card/list toggle, and **All-folders search**.
-  - **Large File Uploads:** Files over 50 MB automatically split into 20 MB chunks so uploads work reliably through Cloudflare's 100 MB request limit.
-  - **Video Streaming:** Instant playback for `.mp4`, `.mov`, `.m4v`, `.webm`, plus live `ffmpeg` transcoding (`Compat`, `720p`, `480p`) for `.mkv`/`.avi` when `ffmpeg` is installed. Includes `-15s`/`+15s` seek, playback speed (`0.75x`–`2x`), auto-next, auto-resume, and per-video comments.
-  - **Safe File Management:** Upload, create folders, move files/folders, download files or whole folders as `.zip`. *(Rename and web-based delete are omitted by design for file safety.)*
+- **Cloud Drive & Built-in Media Playback:**
+  - Modern Cloud Drive + Media layout with sidebar filters, **All-folders search**, drag-and-drop uploads, and **chunked large uploads** (>50 MB auto-split to bypass Cloudflare's 100 MB request cap).
+  - Safe file management: create folders, move files/folders, download individual files or whole folders as `.zip`. *(Rename and web-based delete are omitted by design for file safety.)*
+  - Built-in playback & streaming for photos, audio, PDFs, and videos (`MP4`/`MOV`/`WebM` direct playback + optional `ffmpeg` quality options for `MKV`/`AVI`, `-15s`/`+15s` seek, speed, Continue Watching, and comments).
 
 ---
 
@@ -192,7 +193,7 @@ git push -u origin main
 ## Support, Disclaimer & Troubleshooting
 
 - **Support & Security Contact:** `shoothk01@gmail.com`
-- **Ownership & Liability:** See [DISCLAIMER.md](DISCLAIMER.md). No open-source license is granted at this time. This software is provided **"AS IS"** without warranty; the user is solely responsible for their computer, network/tunnel setup, passwords, shared files, and lawful use, with no liability assumed by the author for damage or misuse.
+- **Ownership & Self-Hosting Terms:** See [DISCLAIMER.md](DISCLAIMER.md). No open-source license is granted at this time. Provided **"AS IS"**; since you host this server on your own PC, you are solely responsible for your passwords, access approvals, shared content, network configuration, and lawful use, with no liability assumed by the maintainer.
 
 - **Windows SmartScreen ("Windows protected your PC"):** Unsigned indie `.exe` / `.bat` files downloaded from the internet trigger SmartScreen at first. Click **More info → Run anyway**, or install from source via `Install.bat` so every script is readable in Notepad.
 - **Windows Firewall popup in Wi-Fi mode:** Allow access on **Private networks** when Windows asks on your first Wi-Fi start so your phone on the same Wi-Fi can connect.

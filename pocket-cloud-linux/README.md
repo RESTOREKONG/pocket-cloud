@@ -1,6 +1,8 @@
-# PocketVault Linux — Terminal & Desktop UI Editions (Bubblewrap Sandboxed)
+# PocketVault Linux (pocket-cloud) — Self-Hosted Cloud Storage & Media Server
 
-**PocketVault Linux** is your personal, password-protected cloud drive and media streaming server for Linux — now with **both** a **Terminal Edition** (CLI) and a **Desktop UI Edition** (GUI), sharing the exact same Bubblewrap (`bwrap`) OS sandbox, accounts, storage folder, and custom domain settings.
+**Own your own server. Own your own cloud storage and media.**
+
+**PocketVault Linux (pocket-cloud)** turns your Linux PC into your own private cloud drive so you keep 100% control of your files and media on your own drive (`storage/`) and share anything from anywhere via **Internet Tunnel** or offline **Local Wi-Fi (HTTPS)** — with **both** a **Terminal Edition** (CLI) and a **Desktop UI Edition** (GUI), sharing the exact same Bubblewrap (`bwrap`) OS sandbox, accounts, storage folder, and custom domain settings.
 
 ---
 
@@ -150,7 +152,7 @@ Inside `bin/run-sandboxed.sh`:
 ## Support, Disclaimer & Troubleshooting
 
 - **Support & Security Contact:** `shoothk01@gmail.com`
-- **Ownership & Liability:** See [DISCLAIMER.md](DISCLAIMER.md). No open-source license is granted at this time. This software is provided **"AS IS"** without warranty; the user is solely responsible for their computer, network/tunnel setup, passwords, shared files, and lawful use, with no liability assumed by the author for damage or misuse.
+- **Ownership & Self-Hosting Terms:** See [DISCLAIMER.md](DISCLAIMER.md). No open-source license is granted at this time. Provided **"AS IS"**; since you host this server on your own PC, you are solely responsible for your passwords, access approvals, shared content, network configuration, and lawful use, with no liability assumed by the maintainer.
 
 - **`bwrap` permission error on Ubuntu 24.04+:** If AppArmor blocks unprivileged user namespaces on Ubuntu 24.04+, check `sysctl kernel.apparmor_restrict_unprivileged_userns`.
 - **Tkinter missing (`ModuleNotFoundError: No module named 'tkinter'`):** Install your distro's Tk package (`sudo dnf install python3-tkinter` or `sudo apt install python3-tk`). The Terminal Edition (`./start.sh`) works even without Tkinter installed!
