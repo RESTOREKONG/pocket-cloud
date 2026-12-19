@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: pocket-cloud-windows
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile-check Windows edition
+        run: python -m compileall -q app host scripts tests
+
+      - name: Run Windows test suite
+        run: pytest -v
+
+  test-linux:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pocket-cloud-linux
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Syntax-check Linux shell scripts
+        run: bash -n install.sh start.sh start-ui.sh stop.sh status.sh devices.sh users.sh setup-password.sh update.sh bin/run-sandboxed.sh
+
+      - name: Compile-check Linux edition
+        run: python -m compileall -q app host scripts tests
+
+      - name: Run Linux test suite
+        run: pytest -v

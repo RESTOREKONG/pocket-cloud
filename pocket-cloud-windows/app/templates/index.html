@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a12">
+  <meta name="csrf-token" content="__CSRF_TOKEN__">
+  <title>PocketVault — Cloud &amp; Stream</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-username="__USERNAME__" data-max-upload-bytes="__MAX_UPLOAD_BYTES__">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-compact">
+        <button id="btn-sidebar-toggle" type="button" class="btn btn-ghost btn-sm sidebar-toggle-btn" aria-label="Toggle library menu">Menu</button>
+        <span class="brand-badge" aria-hidden="true">PV</span>
+        <div class="brand-meta">
+          <strong class="brand-name">PocketVault</strong>
+          <span class="brand-tag">Cloud &amp; Stream</span>
+        </div>
+      </div>
+
+      <div class="search-wrap topbar-search">
+        <input
+          id="search-input"
+          type="search"
+          class="search-input"
+          placeholder="Search files, videos, photos... (press /)"
+          aria-label="Search files"
+        >
+        <label class="search-scope-pill" title="Search across all subfolders too">
+          <input id="search-deep-toggle" type="checkbox">
+          <span>All folders</span>
+        </label>
+        <button id="btn-clear-search" type="button" class="search-clear hidden" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="user-pill" class="user-pill">__USERNAME__</span>
+        <button id="btn-admin-sessions" type="button" class="btn btn-secondary btn-sm hidden" title="View connected devices">Online (1)</button>
+        <button id="btn-refresh" type="button" class="btn btn-ghost btn-sm" title="Refresh folder">Refresh</button>
+        <button id="btn-logout" type="button" class="btn btn-ghost btn-sm">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Cloud navigation">
+      <div class="sidebar-cta">
+        <label class="btn btn-primary btn-block upload-label" for="file-input">
+          + Upload Files
+        </label>
+        <button id="sidebar-new-folder" type="button" class="btn btn-secondary btn-block">
+          + New Folder
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Media library filters">
+        <div class="sidebar-heading">Library</div>
+        <button id="side-filter-all" type="button" class="side-link is-active" data-filter="all">
+          <span>All Files</span>
+          <span id="count-all" class="side-count">0</span>
+        </button>
+        <button id="side-filter-videos" type="button" class="side-link" data-filter="videos">
+          <span>Videos &amp; Stream</span>
+          <span id="count-videos" class="side-count">0</span>
+        </button>
+        <button id="side-filter-photos" type="button" class="side-link" data-filter="photos">
+          <span>Photos</span>
+          <span id="count-photos" class="side-count">0</span>
+        </button>
+        <button id="side-filter-audio" type="button" class="side-link" data-filter="audio">
+          <span>Music &amp; Audio</span>
+          <span id="count-audio" class="side-count">0</span>
+        </button>
+        <button id="side-filter-files" type="button" class="side-link" data-filter="files">
+          <span>Docs &amp; Folders</span>
+          <span id="count-files" class="side-count">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-storage-card">
+        <div class="sidebar-heading">Drive Space</div>
+        <div id="disk-status" class="disk-status">Checking storage...</div>
+        <div class="storage-bar-track" aria-hidden="true">
+          <div id="storage-bar-fill" class="storage-bar-fill"></div>
+        </div>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <main class="container">
+      <section class="command-bar" aria-label="Library filters and cloud actions">
+        <div class="filter-pills" role="tablist" aria-label="Media type filter">
+          <button id="btn-filter-all" type="button" class="pill-btn pill-active" data-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button id="btn-videos-only" type="button" class="pill-btn" data-filter="videos" aria-pressed="false">
+            Videos
+          </button>
+          <button id="btn-photos-only" type="button" class="pill-btn" data-filter="photos" aria-pressed="false">
+            Photos
+          </button>
+          <button id="btn-audio-only" type="button" class="pill-btn" data-filter="audio" aria-pressed="false">
+            Audio
+          </button>
+          <button id="btn-files-only" type="button" class="pill-btn" data-filter="files" aria-pressed="false">
+            Docs &amp; Folders
+          </button>
+        </div>
+
+        <div class="command-actions">
+          <label class="btn btn-primary btn-sm upload-label" for="file-input">
+            + Upload
+          </label>
+          <input id="file-input" type="file" multiple class="sr-only">
+          <label class="btn btn-secondary btn-sm audio-upload-label" for="audio-input" title="Pick MP3, songs, or audio files">
+            + Audio
+          </label>
+          <input
+            id="audio-input"
+            type="file"
+            multiple
+            accept="audio/*,.mp3,.mp2,.wav,.ogg,.oga,.opus,.m4a,.m4b,.m4p,.aac,.flac,.weba,.amr,.wma,.aiff,.aif,.caf,.3ga,.mid,.midi"
+            class="sr-only"
+          >
+          <button id="btn-new-folder" type="button" class="btn btn-secondary btn-sm">+ Folder</button>
+          <button id="btn-download-zip" type="button" class="btn btn-ghost btn-sm" title="Download current folder as ZIP">Zip All</button>
+          <button id="btn-view-toggle" type="button" class="btn btn-ghost btn-sm" aria-pressed="true" title="Switch card or list view">
+            List
+          </button>
+          <select id="sort-select" class="sort-select" aria-label="Sort files">
+            <option value="name-asc">A - Z</option>
+            <option value="name-desc">Z - A</option>
+            <option value="date-desc">Newest</option>
+            <option value="size-desc">Largest</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="nav-strip">
+        <button id="btn-nav-up" type="button" class="btn btn-ghost btn-sm hidden" aria-label="Go to parent folder">
+          &larr; Up
+        </button>
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Folder navigation"></nav>
+        <span id="folder-stats" class="folder-stats muted" aria-live="polite"></span>
+      </div>
+
+      <section id="continue-section" class="continue-section hidden" aria-label="Continue Watching">
+        <div class="section-header">
+          <strong>Continue Watching</strong>
+          <span class="muted">Pick up right where you left off</span>
+        </div>
+        <div id="continue-rail" class="continue-rail"></div>
+      </section>
+
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-live="polite">
+        <span>Drag &amp; drop photos, videos, music, or folders' files anywhere here to upload</span>
+      </div>
+
+      <section id="upload-queue" class="upload-queue hidden" aria-label="Uploads in progress">
+        <div class="section-header">
+          <strong>Uploads</strong>
+          <button id="btn-clear-uploads" type="button" class="btn btn-ghost btn-sm">Clear finished</button>
+        </div>
+        <div id="upload-list" class="upload-list"></div>
+      </section>
+
+      <section class="file-panel" aria-label="Directory contents">
+        <div id="empty-state" class="empty-state hidden">
+          <p>Nothing here yet.</p>
+          <p class="muted">Tap <strong>+ Upload</strong> to send photos, videos, or documents from your phone or computer.</p>
+        </div>
+        <ul id="file-list" class="file-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-dock" aria-label="Quick mobile actions">
+    <label class="dock-btn dock-btn-primary" for="file-input">
+      <span>+ File</span>
+    </label>
+    <label class="dock-btn" for="audio-input">
+      <span>+ Audio</span>
+    </label>
+    <button id="dock-new-folder" type="button" class="dock-btn">
+      <span>+ Folder</span>
+    </button>
+    <button id="dock-videos-only" type="button" class="dock-btn" aria-pressed="false">
+      <span>Videos</span>
+    </button>
+    <button id="dock-up-btn" type="button" class="dock-btn" disabled>
+      <span>&uarr; Up</span>
+    </button>
+  </nav>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- New Folder Modal -->
+  <div id="input-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="input-modal-title">
+    <div class="modal-card">
+      <h2 id="input-modal-title">New Folder</h2>
+      <form id="input-modal-form" class="stack">
+        <label class="field">
+          <span id="input-modal-label">Folder name</span>
+          <input id="input-modal-field" type="text" maxlength="200" required autocomplete="off">
+        </label>
+        <div class="modal-actions">
+          <button id="input-modal-cancel" type="button" class="btn btn-ghost">Cancel</button>
+          <button id="input-modal-submit" type="submit" class="btn btn-primary">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Move Modal -->
+  <div id="move-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="move-modal-title">
+    <div class="modal-card">
+      <h2 id="move-modal-title">Move Item</h2>
+      <p id="move-item-name" class="muted"></p>
+      <div class="move-browser">
+        <div class="move-current-row">
+          <span id="move-current-path" class="mono">Home</span>
+          <button id="move-up-btn" type="button" class="btn btn-ghost btn-sm">Up</button>
+        </div>
+        <ul id="move-folder-list" class="move-folder-list"></ul>
+      </div>
+      <div class="modal-actions">
+        <button id="move-modal-cancel" type="button" class="btn btn-ghost">Cancel</button>
+        <button id="move-modal-confirm" type="button" class="btn btn-primary">Move Here</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="preview-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="preview-header">
+        <h2 id="preview-modal-title" class="preview-title">Preview</h2>
+        <div class="preview-header-actions">
+          <button id="preview-prev-btn" type="button" class="btn btn-ghost btn-sm hidden">Prev</button>
+          <button id="preview-next-btn" type="button" class="btn btn-ghost btn-sm hidden">Next</button>
+          <a id="preview-download-link" class="btn btn-secondary btn-sm" href="#">Download</a>
+          <button id="preview-close-btn" type="button" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+      </div>
+      <div id="preview-body" class="preview-body"></div>
+    </div>
+  </div>
+
+  <!-- Video Stream Player Modal -->
+  <div id="stream-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stream-modal-title">
+    <div class="modal-card modal-card-wide stream-card">
+      <div class="preview-header">
+        <div class="stream-heading">
+          <h2 id="stream-modal-title" class="preview-title">Video Player</h2>
+          <div id="stream-meta" class="disk-status">Loading video info...</div>
+        </div>
+        <div class="preview-header-actions">
+          <button id="stream-prev-btn" type="button" class="btn btn-ghost btn-sm">Prev</button>
+          <button id="stream-next-btn" type="button" class="btn btn-ghost btn-sm">Next</button>
+          <a id="stream-download-link" class="btn btn-secondary btn-sm" href="#">Download</a>
+          <button id="stream-close-btn" type="button" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+      </div>
+
+      <div class="stream-stage">
+        <video id="stream-video" controls playsinline preload="metadata"></video>
+      </div>
+
+      <div id="stream-seek-row" class="stream-seek-row hidden">
+        <span id="stream-time-current" class="mono stream-time">0:00</span>
+        <input id="stream-seek-slider" type="range" class="stream-slider" min="0" max="100" value="0" step="1" aria-label="Seek video position">
+        <span id="stream-time-total" class="mono stream-time">0:00</span>
+      </div>
+
+      <div class="stream-controls">
+        <div class="stream-jump-group">
+          <button id="stream-back-btn" type="button" class="btn btn-ghost btn-sm">-15s</button>
+          <button id="stream-fwd-btn" type="button" class="btn btn-ghost btn-sm">+15s</button>
+        </div>
+        <label class="stream-check-wrap">
+          <input id="stream-autonext-toggle" type="checkbox" checked>
+          <span class="muted">Auto-next</span>
+        </label>
+        <label class="stream-select-wrap">
+          <span class="muted">Quality</span>
+          <select id="stream-quality-select" class="sort-select" aria-label="Stream quality"></select>
+        </label>
+        <label class="stream-select-wrap">
+          <span class="muted">Speed</span>
+          <select id="stream-speed-select" class="sort-select" aria-label="Playback speed">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="stream-comments" aria-label="Video comments">
+        <div class="stream-comments-header">
+          <strong>Comments</strong>
+          <span id="stream-comments-count" class="muted">0</span>
+        </div>
+        <form id="stream-comment-form" class="comment-form">
+          <input
+            id="stream-comment-input"
+            type="text"
+            class="search-input"
+            maxlength="500"
+            placeholder="Write a comment about this video..."
+            aria-label="Add a comment"
+            required
+          >
+          <button id="stream-comment-submit" type="submit" class="btn btn-primary btn-sm">Post</button>
+        </form>
+        <ul id="stream-comments-list" class="comment-list"></ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- Host Browser: Connected Devices Modal (View Only) -->
+  <div id="sessions-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sessions-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="preview-header">
+        <div>
+          <h2 id="sessions-modal-title">Connected Devices</h2>
+          <div id="sessions-summary" class="disk-status">Checking active sessions...</div>
+        </div>
+        <div class="preview-header-actions">
+          <button id="sessions-refresh-btn" type="button" class="btn btn-ghost btn-sm">Refresh</button>
+          <button id="sessions-close-btn" type="button" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+      </div>
+      <p class="muted sessions-note">Use the PocketVault Host window on your computer to kick, block, or approve user requests.</p>
+      <ul id="sessions-list" class="sessions-list"></ul>
+    </div>
+  </div>
+</body>
+</html>

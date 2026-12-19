@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=PocketVault
+Comment=Personal Cloud & Media Streaming Server
+Exec=__SERVER_DIR__/start-ui.sh
+Path=__SERVER_DIR__
+Terminal=false
+Categories=Network;Utility;

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a12">
+  <title>PocketVault — Sign In</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/login.js" defer></script>
+</head>
+<body class="login-body" data-allow-requests="__ALLOW_REQUESTS__">
+  <main class="login-shell">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="brand-row">
+        <div class="brand-badge brand-badge-lg" aria-hidden="true">PV</div>
+        <div>
+          <h1 id="login-title">PocketVault</h1>
+          <p class="subtitle">Personal Cloud &amp; Media Stream</p>
+        </div>
+      </div>
+
+      <div id="login-error" class="alert alert-error hidden" role="alert"></div>
+      <div id="login-info" class="alert alert-ok hidden" role="status"></div>
+
+      <form id="login-form" class="stack" autocomplete="on">
+        <label class="field">
+          <span>Username</span>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+            placeholder="Enter your username"
+          >
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <div class="password-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Enter your password"
+            >
+            <button
+              id="toggle-password"
+              type="button"
+              class="btn btn-ghost btn-sm"
+              aria-label="Show password"
+            >Show</button>
+          </div>
+        </label>
+
+        <button id="login-submit" type="submit" class="btn btn-primary btn-block">
+          Sign In
+        </button>
+      </form>
+
+      <div id="request-access-wrap" class="request-divider hidden">
+        <span class="muted">Need an account on this server?</span>
+        <button id="open-request-btn" type="button" class="btn btn-secondary btn-block">
+          Request Access from Host
+        </button>
+      </div>
+
+      <p class="login-hint">
+        Protected with scrypt authentication, brute-force lockout, and private host approval.
+      </p>
+    </section>
+  </main>
+
+  <!-- Guest Access Request Modal -->
+  <div id="request-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="request-modal-title">
+    <div class="modal-card">
+      <div class="preview-header">
+        <div>
+          <h2 id="request-modal-title">Request Access</h2>
+          <p class="muted">Your request goes straight to the host's PocketVault window for approval.</p>
+        </div>
+        <button id="request-close-btn" type="button" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <div id="request-error" class="alert alert-error hidden" role="alert"></div>
+      <form id="request-form" class="stack">
+        <label class="field">
+          <span>Choose a Username</span>
+          <input
+            id="req-username"
+            type="text"
+            maxlength="64"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+            placeholder="e.g. alex"
+          >
+        </label>
+        <label class="field">
+          <span>Choose a Password (10+ characters)</span>
+          <input
+            id="req-password"
+            type="password"
+            minlength="10"
+            maxlength="512"
+            required
+            placeholder="At least 10 characters"
+          >
+        </label>
+        <label class="field">
+          <span>Note for the Host (Optional)</span>
+          <input
+            id="req-note"
+            type="text"
+            maxlength="200"
+            placeholder="e.g. Hey, it's Alex from my phone"
+          >
+        </label>
+        <div class="modal-actions">
+          <button id="request-cancel-btn" type="button" class="btn btn-ghost">Cancel</button>
+          <button id="request-submit-btn" type="submit" class="btn btn-primary">Send Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
