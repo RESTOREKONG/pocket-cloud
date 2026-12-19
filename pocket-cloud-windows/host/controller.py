@@ -290,6 +290,7 @@ class HostController:
             "port": settings.port,
             "access_log": False,
             "log_level": "warning",
+            "log_config": None,
         }
         if use_ssl and cert_file and key_file:
             uvi_kwargs["ssl_certfile"] = str(cert_file)

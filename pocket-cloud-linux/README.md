@@ -52,7 +52,7 @@ curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/insta
 - *(Re-running this same command later safely updates your install while keeping `config/`, `storage/`, `logs/`, and `bin/` untouched.)*
 
 ### Option 2: Manual Install from GitHub Releases
-1. Download **`pocket-cloud-linux-v3.2.0.tar.gz`** from **[GitHub Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)**.
+1. Download **`pocket-cloud-linux-v3.2.1.tar.gz`** from **[GitHub Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)**.
 2. Extract and run the guided installer:
    ```bash
    mkdir -p ~/pocket-cloud

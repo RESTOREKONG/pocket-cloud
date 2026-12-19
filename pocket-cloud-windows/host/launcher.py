@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -10,7 +11,16 @@ from pathlib import Path
 from host.controller import HostController, resolve_base_dir
 
 
+def _ensure_stdio_streams() -> None:
+    """Prevent crashes in PyInstaller --windowed / pythonw.exe where stdout/stderr are None."""
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, "w", encoding="utf-8")
+    if sys.stderr is None:
+        sys.stderr = open(os.devnull, "w", encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _ensure_stdio_streams()
     parser = argparse.ArgumentParser(description="PocketVault Windows Host Control Panel")
     parser.add_argument("--wizard", action="store_true", help="Open the first-run guided setup wizard")
     parser.add_argument("--headless", choices=["tunnel", "wifi", "local"], help="Run without GUI (CLI mode)")

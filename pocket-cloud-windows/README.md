@@ -48,7 +48,7 @@
 3. It downloads the latest release into `C:\Users\<YourName>\pocket-cloud`, puts a **`pocket-cloud`** shortcut on your Desktop, and launches the 4-step Setup Wizard!
 
 ### Option B: Click & Download `.exe` Release (Recommended — No Commands, No Python)
-1. Go to **[GitHub Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)** and click **`pocket-cloud-windows-v3.2.0.zip`** (or the newest `.zip`).
+1. Go to **[GitHub Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)** and click **`pocket-cloud-windows-v3.2.1.zip`** (or the newest `.zip`).
 2. Right-click the downloaded `.zip` in **Downloads** → click **Extract All...** → click **Extract**.
 3. Open the extracted folder and double-click **`PocketVault.exe`**.
 

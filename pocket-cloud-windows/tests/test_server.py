@@ -323,3 +323,26 @@ def test_settings_certs_qr_updater_and_host_controller(tmp_path: Path):
     finally:
         ctrl.stop()
     assert ctrl.is_running() is False
+
+
+def test_windowed_none_stdio_server_start(tmp_path: Path):
+    """Ensure windowed PyInstaller / pythonw.exe (stdout/stderr=None) starts uvicorn cleanly."""
+    import sys
+
+    ctrl = HostController(base_dir=tmp_path / "windowed_env")
+    ctrl.upsert_user("owner", "OwnerStrongPass!1", role="admin")
+    hs = ctrl.get_settings()
+    hs.port = 18977
+    hs.setup_completed = True
+    ctrl.save_settings(hs)
+
+    orig_out, orig_err = sys.stdout, sys.stderr
+    try:
+        sys.stdout = None
+        sys.stderr = None
+        snap = ctrl.start(mode="local")
+        assert snap["running"] is True
+    finally:
+        sys.stdout = orig_out
+        sys.stderr = orig_err
+        ctrl.stop()

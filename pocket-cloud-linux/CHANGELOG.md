@@ -2,6 +2,11 @@
 
 All notable changes to **PocketVault Linux** will be documented in this file.
 
+## [3.2.1] - 2026-12-19
+
+### Fixed
+- **Windowed Server Start Guard:** Passed `log_config=None` to `uvicorn.Config` in `host/controller.py` and added a `sys.stdout`/`sys.stderr` fallback in `host/launcher.py`.
+
 ## [3.2.0] - 2026-12-19
 
 ### Added

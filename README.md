@@ -81,7 +81,7 @@ Turn your Windows or Linux PC into your own private cloud drive — store your f
 
 #### Way 1: Easy Mouse Download (Recommended — No Commands, No Python)
 1. Click **[Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)** *(also shown on the right side of this GitHub page — do **not** click the green `Code` button unless you want raw source files)*.
-2. Click **`pocket-cloud-windows-v3.2.0.zip`** (or the newest `.zip` file) to download it.
+2. Click **`pocket-cloud-windows-v3.2.1.zip`** (or the newest `.zip` file) to download it.
 3. Open your **Downloads** folder, **right-click** the `.zip` file → click **Extract All...** → click **Extract**.
 4. Open the extracted folder and double-click **`PocketVault.exe`**.
 
@@ -124,7 +124,7 @@ Works on **Ubuntu, Linux Mint, Debian, Pop!_OS, Fedora**, and most Linux systems
    - It installs into `~/pocket-cloud` and asks two simple `y/N` questions:
      - **`Download official cloudflared? [y/N]`** → Press **Enter** if you only need Home Wi-Fi *(or type **`y`** + Enter if you also want optional Internet sharing later)*.
      - **`Create a Desktop shortcut? [y/N]`** → Type **`y`** + Enter for a Desktop icon.
-   - *(Prefer downloading manually without `curl`? Grab **`pocket-cloud-linux-v3.2.0.tar.gz`** from [Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest), extract to `~/pocket-cloud`, and run `./install.sh`.)*
+   - *(Prefer downloading manually without `curl`? Grab **`pocket-cloud-linux-v3.2.1.tar.gz`** from [Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest), extract to `~/pocket-cloud`, and run `./install.sh`.)*
 4. **How to start it anytime on Linux:**
    - **Desktop Window (Just like Windows):** `cd ~/pocket-cloud && ./start-ui.sh` *(or double-click the Desktop icon)*
    - **Terminal Mode:** `cd ~/pocket-cloud && ./start.sh --wifi` *(Home Wi-Fi)* or `./start.sh` *(Internet mode)* • `./stop.sh` to stop.

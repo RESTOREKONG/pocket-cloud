@@ -2,6 +2,14 @@
 
 All notable changes to **pocket-cloud** (Windows & Linux editions) are documented here.
 
+## [3.2.1] - 2026-12-19
+
+### Fixed
+- **Windows Windowed `.exe` / `pythonw.exe` Startup Error (`Unable to configure formatter 'default'`):** Disabled Uvicorn's default console `dictConfig` (`log_config=None`) in `host/controller.py` and ensured `stdout`/`stderr` fallback in `host/launcher.py` so starting the server works cleanly in PyInstaller `--windowed` and `Start-PocketVault.vbs` modes where `sys.stderr` is `None`.
+
+### Added
+- **Regression Test:** Added `test_windowed_none_stdio_server_start` verifying server startup with `sys.stdout = None` and `sys.stderr = None`.
+
 ## [3.2.0] - 2026-12-19
 
 ### Added

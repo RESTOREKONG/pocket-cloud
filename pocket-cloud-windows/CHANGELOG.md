@@ -2,6 +2,11 @@
 
 All notable changes to **PocketVault Windows** will be documented in this file.
 
+## [3.2.1] - 2026-12-19
+
+### Fixed
+- **Windowed `.exe` / `pythonw.exe` Server Start Error (`Unable to configure formatter 'default'`):** Passed `log_config=None` to `uvicorn.Config` in `host/controller.py` and added a `sys.stdout`/`sys.stderr` fallback in `host/launcher.py` so starting the server works cleanly without a console window.
+
 ## [3.2.0] - 2026-12-19
 
 ### Added
