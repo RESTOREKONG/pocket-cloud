@@ -39,7 +39,13 @@
 
 ## Quick Start for Beginners (Windows)
 
-### Option A: Easy Source Install (Recommended)
+### Fastest Install (`curl` One-Liner in Command Prompt)
+```bat
+curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-windows.bat -o "%TEMP%\install-pocket-cloud.bat" && "%TEMP%\install-pocket-cloud.bat"
+```
+This downloads the latest release from GitHub into `%USERPROFILE%\pocket-cloud`, creates a Desktop shortcut, and opens the Setup Wizard (no Python installation needed).
+
+### Option A: Easy Source Install (Manual)
 1. Install **Python 3.10+** from the official site: [https://www.python.org/downloads/](https://www.python.org/downloads/)
    - **Important:** Check the box **"Add python.exe to PATH"** on the first screen of the Python installer.
 2. Download or unzip this `PocketVault-Windows` folder anywhere (e.g. `Desktop\PocketVault-Windows`).

@@ -50,14 +50,27 @@ Both editions include the same self-hosted server, cloud drive web interface, QR
 
 ## Quick Start
 
-### Windows (`pocket-cloud-windows/`)
-1. Install **Python 3.10+** from [python.org](https://www.python.org/downloads/) *(check **"Add python.exe to PATH"**)* — or download `pocket-cloud-windows-v3.2.0.zip` from **Releases** (standalone `.exe`, no Python needed).
+### Fastest Install (`curl` One-Liner)
+
+- **Linux** (installs to `~/pocket-cloud` and preserves existing data on updates):
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-linux.sh | bash
+  ```
+- **Windows** (Command Prompt — downloads the latest release to `%USERPROFILE%\pocket-cloud` and adds a Desktop shortcut):
+  ```bat
+  curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-windows.bat -o "%TEMP%\install-pocket-cloud.bat" && "%TEMP%\install-pocket-cloud.bat"
+  ```
+
+*(You can inspect [`install-linux.sh`](install-linux.sh) and [`install-windows.bat`](install-windows.bat) directly above before running.)*
+
+### Windows Manual Install (`pocket-cloud-windows/`)
+1. Download `pocket-cloud-windows-v3.2.0.zip` from **Releases** (standalone `.exe`, no Python needed) — **or** install **Python 3.10+** from [python.org](https://www.python.org/downloads/) *(check **"Add python.exe to PATH"**)*.
 2. Open `pocket-cloud-windows/` and double-click **`Install.bat`** (sets up a local `.venv`, installs open-source dependencies, optionally downloads official `cloudflared.exe`, and creates a Desktop shortcut).
 3. Double-click the Desktop shortcut (or `Start-PocketVault.vbs`) to complete the **4-step Guided Setup Wizard** and pick your storage folder.
 
 Full guide: [`pocket-cloud-windows/README.md`](pocket-cloud-windows/README.md)
 
-### Linux (`pocket-cloud-linux/`)
+### Linux Manual Install (`pocket-cloud-linux/`)
 1. Install Python 3.10+, Bubblewrap (`bwrap`), and Tkinter:
    - Fedora: `sudo dnf install bubblewrap python3-tkinter`
    - Ubuntu / Debian: `sudo apt install bubblewrap python3-venv python3-tk`
@@ -101,6 +114,8 @@ pocket-cloud/
 ├── .github/workflows/        # Automated Windows & Linux CI tests + Release ZIP/TAR/SHA256 builder
 ├── pocket-cloud-windows/     # Windows Host Control Panel, Setup Wizard, .bat installers, FastAPI server
 ├── pocket-cloud-linux/       # Linux Terminal CLI + Desktop UI, Bubblewrap sandbox, FastAPI server
+├── install-linux.sh          # One-line curl installer / updater for Linux
+├── install-windows.bat       # One-line curl installer / updater for Windows
 ├── DISCLAIMER.md             # Ownership, Self-Hosting Terms & Limitation of Liability
 ├── SECURITY.md               # Security design & private vulnerability reporting
 ├── CONTRIBUTING.md           # Development, test & release workflow

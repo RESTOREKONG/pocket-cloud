@@ -37,6 +37,13 @@ You can switch freely between them anytime — they share the same `config/`, `s
 
 ## Quick Install
 
+### Option 1: One-Line `curl` Install (Recommended)
+```bash
+curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-linux.sh | bash
+```
+*(You can read `install-linux.sh` in the repository before running. Re-running it safely updates your installation while keeping `config/`, `storage/`, `logs/`, and `bin/` untouched.)*
+
+### Option 2: Manual Install
 1. Make sure **Python 3.10+** and **`bubblewrap` (`bwrap`)** are installed:
    - Fedora: `sudo dnf install bubblewrap python3-tkinter`
    - Ubuntu / Debian: `sudo apt install bubblewrap python3-venv python3-tk`
