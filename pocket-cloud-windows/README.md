@@ -39,16 +39,25 @@
 
 ## Quick Start for Beginners (Windows)
 
-### Fastest Install (`curl` One-Liner in Command Prompt)
-```bat
-curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-windows.bat -o "%TEMP%\install-pocket-cloud.bat" && "%TEMP%\install-pocket-cloud.bat"
-```
-This downloads the latest release from GitHub into `%USERPROFILE%\pocket-cloud`, creates a Desktop shortcut, and opens the Setup Wizard (no Python installation needed).
+### Option A: Fastest Install (`curl` One-Liner — No Python Needed)
+1. Hold **`Windows Key + R`**, type **`cmd`**, and press **Enter** to open Command Prompt.
+2. Paste this line and press **Enter**:
+   ```bat
+   curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-windows.bat -o "%TEMP%\install-pocket-cloud.bat" && "%TEMP%\install-pocket-cloud.bat"
+   ```
+3. It downloads the latest release into `C:\Users\<YourName>\pocket-cloud`, puts a **`pocket-cloud`** shortcut on your Desktop, and launches the 4-step Setup Wizard!
 
-### Option A: Easy Source Install (Manual)
+### Option B: Click & Download `.exe` Release (No Commands, No Python Needed)
+1. Go to **[GitHub Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)** and click **`pocket-cloud-windows-v3.2.0.zip`** (or the newest `.zip`).
+2. Right-click the downloaded `.zip` in **Downloads** → click **Extract All...** → click **Extract**.
+3. Open the extracted folder and double-click **`PocketVault.exe`**.
+   - *If Windows shows a blue **"Windows protected your PC"** popup, click **More info → Run anyway**.*
+   - *If Windows Firewall asks in Wi-Fi mode, check **Private networks** and click **Allow access**.*
+
+### Option C: Easy Source Install (Using `Install.bat`)
 1. Install **Python 3.10+** from the official site: [https://www.python.org/downloads/](https://www.python.org/downloads/)
    - **Important:** Check the box **"Add python.exe to PATH"** on the first screen of the Python installer.
-2. Download or unzip this `PocketVault-Windows` folder anywhere (e.g. `Desktop\PocketVault-Windows`).
+2. Download or unzip this `pocket-cloud-windows` folder anywhere (e.g. `Desktop\pocket-cloud-windows`).
 3. Double-click **`Install.bat`**.
    - It shows every step clearly:
      - Checks Python
@@ -57,9 +66,6 @@ This downloads the latest release from GitHub into `%USERPROFILE%\pocket-cloud`,
      - Asks your permission before downloading the official `cloudflared.exe` from Cloudflare's GitHub (`github.com/cloudflare/cloudflared`)
      - Creates a **`PocketVault`** shortcut on your Desktop
 4. After setup finishes, double-click the **`PocketVault`** shortcut on your Desktop (or `Start-PocketVault.vbs` / `Start-PocketVault.bat`) anytime!
-
-### Option B: Standalone `.exe` Release
-If you download a pre-built `PocketVault-Windows-vX.Y.Z.zip` from GitHub Releases, just unzip it and double-click **`PocketVault.exe`** — no Python installation needed.
 
 ---
 

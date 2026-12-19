@@ -48,42 +48,100 @@ Both editions include the same self-hosted server, cloud drive web interface, QR
 
 ---
 
-## Quick Start
+## Beginner's Step-by-Step Installation Guide
 
-### Fastest Install (`curl` One-Liner)
+> **New to GitHub?** You do **not** need a GitHub account or coding experience to install **pocket-cloud**. Pick **Windows** or **Linux** below and follow the steps in order.
 
-- **Linux** (installs to `~/pocket-cloud` and preserves existing data on updates):
+---
+
+### Windows Installation (Step-by-Step)
+
+#### Way 1: Fastest Install (Copy & Paste 1 Command — No Python Needed)
+1. Hold **`Windows Key + R`** on your keyboard, type **`cmd`**, and press **Enter** *(this opens the black Command Prompt window)*.
+2. Copy this entire line, **right-click** inside the black window to paste it, and press **Enter**:
+   ```bat
+   curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-windows.bat -o "%TEMP%\install-pocket-cloud.bat" && "%TEMP%\install-pocket-cloud.bat"
+   ```
+3. Wait a moment — it automatically downloads the latest Windows app into `C:\Users\<YourName>\pocket-cloud`, creates a **`pocket-cloud`** shortcut on your Desktop, and opens it for you!
+
+#### Way 2: Point & Click Download from GitHub (No Commands, No Python Needed)
+1. Look on the **right side** of this GitHub page and click **[Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)** *(do **not** click the green `Code` button unless you want raw source files)*.
+2. Click **`pocket-cloud-windows-v3.2.0.zip`** (or the newest `pocket-cloud-windows-*.zip`) to download it.
+3. Open your **Downloads** folder, **right-click** the downloaded `.zip` file → click **Extract All...** → click **Extract**.
+4. Open the extracted folder and double-click **`PocketVault.exe`**.
+
+#### Way 3: Run from Source Code (`Install.bat` — If You Prefer Inspecting All Scripts)
+1. Install **Python 3.10+** from [python.org](https://www.python.org/downloads/) — on the first installer screen, **check the box `"Add python.exe to PATH"`**.
+2. Click the green **`Code`** button above → **Download ZIP**, extract it, open `pocket-cloud-windows/`, and double-click **`Install.bat`**.
+
+#### Normal Windows Popups (Do Not Worry!)
+- **Blue box *"Windows protected your PC"*:** Windows shows this for new independent apps that don't have a paid corporate certificate. Click **`More info`** → click **`Run anyway`**.
+- **Windows Firewall popup:** When starting **Local Wi-Fi** mode, check **`Private networks`** and click **`Allow access`** so your phone on the same Wi-Fi can connect to your PC.
+
+Full Windows guide: [`pocket-cloud-windows/README.md`](pocket-cloud-windows/README.md)
+
+---
+
+### Linux Installation (Step-by-Step)
+
+Works on **Ubuntu, Linux Mint, Debian, Pop!_OS, Fedora**, and most Linux distros.
+
+#### Step 1: Open Terminal
+Press **`Ctrl + Alt + T`** on your keyboard (or open **Terminal** from your application menu).
+
+#### Step 2: Install One-Time Required System Packages
+Copy & paste the command for your Linux system and press **Enter** *(enter your Linux login password when asked — nothing shows while typing, just press Enter)*:
+- **Ubuntu / Debian / Linux Mint / Pop!_OS:**
+  ```bash
+  sudo apt update && sudo apt install -y curl python3 python3-venv python3-tk bubblewrap
+  ```
+- **Fedora:**
+  ```bash
+  sudo dnf install -y curl python3 python3-tkinter bubblewrap
+  ```
+
+#### Step 3: Download & Install (Pick Option A or Option B)
+- **Option A — Fastest One-Line `curl` Install (Recommended):**
+  Paste this command into Terminal and press **Enter**:
   ```bash
   curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-linux.sh | bash
   ```
-- **Windows** (Command Prompt — downloads the latest release to `%USERPROFILE%\pocket-cloud` and adds a Desktop shortcut):
-  ```bat
-  curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-windows.bat -o "%TEMP%\install-pocket-cloud.bat" && "%TEMP%\install-pocket-cloud.bat"
+  It downloads the latest Linux release into `~/pocket-cloud` and asks two simple **`y/N`** questions:
+  1. **`Download official cloudflared? [y/N]`** → Type **`y`** and press **Enter** if you want to reach your files from anywhere over the internet *(or just press Enter if you only want Home Wi-Fi)*.
+  2. **`Create a Desktop shortcut? [y/N]`** → Type **`y`** and press **Enter** to add a **PocketVault** icon to your Desktop.
+
+- **Option B — Download Manually from GitHub Releases:**
+  1. Click **[Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)** on the right side of GitHub and download **`pocket-cloud-linux-v3.2.0.tar.gz`**.
+  2. Run these commands in Terminal:
+     ```bash
+     mkdir -p ~/pocket-cloud
+     tar -xzf ~/Downloads/pocket-cloud-linux-*.tar.gz -C ~/pocket-cloud --strip-components=1
+     cd ~/pocket-cloud
+     ./install.sh
+     ```
+
+#### Step 4: How to Start pocket-cloud Anytime on Linux
+- **With a Window (Buttons + QR Code on Screen, just like Windows):**
+  ```bash
+  cd ~/pocket-cloud && ./start-ui.sh
   ```
+  *(Or double-click the **PocketVault** icon on your Desktop.)*
+- **In Terminal Only (No Window):**
+  - Internet link from anywhere: `cd ~/pocket-cloud && ./start.sh`
+  - Offline Home Wi-Fi mode: `cd ~/pocket-cloud && ./start.sh --wifi`
+  - Manage users/requests: `./users.sh` | Live devices: `./devices.sh` | Stop server: `./stop.sh`
 
-*(You can inspect [`install-linux.sh`](install-linux.sh) and [`install-windows.bat`](install-windows.bat) directly above before running.)*
+Full Linux guide: [`pocket-cloud-linux/README.md`](pocket-cloud-linux/README.md)
 
-### Windows Manual Install (`pocket-cloud-windows/`)
-1. Download `pocket-cloud-windows-v3.2.0.zip` from **Releases** (standalone `.exe`, no Python needed) — **or** install **Python 3.10+** from [python.org](https://www.python.org/downloads/) *(check **"Add python.exe to PATH"**)*.
-2. Open `pocket-cloud-windows/` and double-click **`Install.bat`** (sets up a local `.venv`, installs open-source dependencies, optionally downloads official `cloudflared.exe`, and creates a Desktop shortcut).
-3. Double-click the Desktop shortcut (or `Start-PocketVault.vbs`) to complete the **4-step Guided Setup Wizard** and pick your storage folder.
+---
 
-Full guide: [`pocket-cloud-windows/README.md`](pocket-cloud-windows/README.md)
+### First-Time 4-Step Setup (Same on Windows & Linux)
 
-### Linux Manual Install (`pocket-cloud-linux/`)
-1. Install Python 3.10+, Bubblewrap (`bwrap`), and Tkinter:
-   - Fedora: `sudo dnf install bubblewrap python3-tkinter`
-   - Ubuntu / Debian: `sudo apt install bubblewrap python3-venv python3-tk`
-2. Run the guided installer:
-   ```bash
-   cd pocket-cloud-linux
-   ./install.sh
-   ```
-3. Start using either edition anytime (both share the same accounts, storage folder, Wi-Fi/Tunnel modes, and Bubblewrap sandbox):
-   - **Desktop UI:** `./start-ui.sh`
-   - **Terminal CLI:** `./start.sh` (or `./start.sh --wifi` for local Wi-Fi, `./users.sh` for accounts, `./devices.sh` for live devices, `./stop.sh` to stop)
-
-Full guide: [`pocket-cloud-linux/README.md`](pocket-cloud-linux/README.md)
+When you open the app for the very first time, a friendly **4-Step Setup Wizard** appears:
+1. **Step 1 — Tool Check:** Click **"Install Official Cloudflare Tool (Optional)"** if you want Internet sharing *(or skip it to use offline Home Wi-Fi)*. Click **Next**.
+2. **Step 2 — Create Your Login Account:** Pick a username (e.g. `admin`) and a strong password (10+ characters) so strangers cannot access your files. Click **Next**.
+3. **Step 3 — Pick Your Storage Folder:** Keep the default `storage/` folder or click **Browse...** to choose any folder/drive on your PC. Leave **"Free Random Link"** selected unless you own a domain name. Click **Next**.
+4. **Step 4 — Finish & Connect Your Phone:** Click **Finish Setup**. Inside the Control Panel, click **Start Internet Link (Cloudflare)** *(to access anywhere)* or **Start Local Wi-Fi (HTTPS)** *(to share offline on home Wi-Fi)* — then scan the **QR Code** with your phone camera and log in!
 
 ---
 

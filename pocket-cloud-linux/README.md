@@ -35,24 +35,31 @@ You can switch freely between them anytime — they share the same `config/`, `s
 
 ---
 
-## Quick Install
+## Quick Install (Step-by-Step for Beginners)
 
-### Option 1: One-Line `curl` Install (Recommended)
+1. **Open Terminal:** Press **`Ctrl + Alt + T`** (or open **Terminal** from your app menu).
+2. **Install required system tools once** *(enter your Linux password when asked)*:
+   - Ubuntu / Debian / Linux Mint: `sudo apt update && sudo apt install -y curl python3 python3-venv python3-tk bubblewrap`
+   - Fedora: `sudo dnf install -y curl python3 python3-tkinter bubblewrap`
+
+### Option 1: Fastest One-Line `curl` Install (Recommended)
+Paste this into Terminal and press **Enter**:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/RESTOREKONG/pocket-cloud/main/install-linux.sh | bash
 ```
-*(You can read `install-linux.sh` in the repository before running. Re-running it safely updates your installation while keeping `config/`, `storage/`, `logs/`, and `bin/` untouched.)*
+- When asked **`Download official cloudflared? [y/N]`**, type **`y`** + Enter for Internet access from anywhere (or Enter for Home Wi-Fi only).
+- When asked **`Create a Desktop shortcut? [y/N]`**, type **`y`** + Enter for a Desktop icon.
+- *(Re-running this same command later safely updates your install while keeping `config/`, `storage/`, `logs/`, and `bin/` untouched.)*
 
-### Option 2: Manual Install
-1. Make sure **Python 3.10+** and **`bubblewrap` (`bwrap`)** are installed:
-   - Fedora: `sudo dnf install bubblewrap python3-tkinter`
-   - Ubuntu / Debian: `sudo apt install bubblewrap python3-venv python3-tk`
-2. Run the guided installer:
+### Option 2: Manual Install from GitHub Releases
+1. Download **`pocket-cloud-linux-v3.2.0.tar.gz`** from **[GitHub Releases](https://github.com/RESTOREKONG/pocket-cloud/releases/latest)**.
+2. Extract and run the guided installer:
    ```bash
-   cd ~/Desktop/PocketVault-Linux
+   mkdir -p ~/pocket-cloud
+   tar -xzf ~/Downloads/pocket-cloud-linux-*.tar.gz -C ~/pocket-cloud --strip-components=1
+   cd ~/pocket-cloud
    ./install.sh
    ```
-   `./install.sh` checks Python & Bubblewrap, creates `.venv`, installs dependencies, asks before downloading the official `cloudflared` binary into `bin/`, and optionally creates a `PocketVault.desktop` shortcut on your Desktop.
 
 ---
 
