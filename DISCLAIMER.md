@@ -1,8 +1,7 @@
 # Disclaimer, Ownership & Self-Hosting Terms
 
-## 1. Copyright & All Rights Reserved
-
-This project (**pocket-cloud**) is shared publicly for inspection and personal evaluation. **No open-source license (such as MIT, GPL, or Apache) is granted at this time.** All rights, including future commercial or pro features, remain reserved by the maintainer unless explicitly stated otherwise in a future release.
+## 1. Copyright 
+just use it as you like just dont sell it 
 
 ## 2. Standard "AS IS" Terms
 
