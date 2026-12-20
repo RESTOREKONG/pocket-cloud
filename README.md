@@ -222,8 +222,4 @@ pocket-cloud/
 
 ## Disclaimer & Self-Hosting Terms
 
-Please read [DISCLAIMER.md](DISCLAIMER.md) before using this software:
 
-- **Ownership & Future Versions:** No open-source license is granted at this time; all rights remain reserved by the maintainer unless explicitly licensed in a future release.
-- **Standard "AS IS" Terms:** Provided **"AS IS"** without warranty of any kind.
-- **Your Server, Your Responsibility:** Because you self-host **pocket-cloud** on your own PC and choose what to store and share over Wi-Fi or the internet, you are solely responsible for your passwords, access approvals, shared content, network settings, and lawful use — with no liability assumed by the maintainer for user configuration, third-party misuse, or shared content.
